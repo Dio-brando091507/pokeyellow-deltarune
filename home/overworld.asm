@@ -691,8 +691,7 @@ PlayMapChangeSound::
 	jp GBFadeOutToBlack
 
 CheckIfInOutsideMap::
-	farcall ManBehindTreeCheckIfOutsideMap
-	ret
+	farjp ManBehindTreeCheckIfOutsideMap
 
 ; this function is an extra check that sometimes has to pass in order to warp, beyond just standing on a warp
 ; the "sometimes" qualification is necessary because of CheckWarpsNoCollision's behavior
