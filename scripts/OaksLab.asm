@@ -1155,6 +1155,8 @@ OaksLabScientistText:
 
 ; Rarely redirect the exit from Oak's Lab to the secret tree map.
 ManBehindTreeCheckWarp:
+	xor a
+	ld [wManBehindTreeEggUseCount], a
 	ldh a, [hWarpDestinationMap]
 	cp LAST_MAP
 	ret nz
