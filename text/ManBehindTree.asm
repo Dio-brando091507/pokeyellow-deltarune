@@ -15,3 +15,12 @@ _ManBehindTreeAlreadyFoundText::
 _ManBehindTreeBagFullText::
 	text "Your BAG is full."
 	done
+
+_EggUseText::
+	text "Not too important."
+	line "Not too unimportant."
+	done
+
+_EggThirdUseText::
+	text "..."
+	done
