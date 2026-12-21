@@ -1166,7 +1166,7 @@ ManBehindTreeCheckWarp::
 	call Random
 	and $0f ; 1/16 chance
 	ret nz
-	ld a, 1 ; destination warp in the secret map
+	xor a ; warp 0: the secret map has only one destination warp
 	ld [wDestinationWarpID], a
 	ld a, MAN_BEHIND_TREE
 	ldh [hWarpDestinationMap], a
