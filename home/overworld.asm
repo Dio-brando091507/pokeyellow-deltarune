@@ -51,6 +51,12 @@ OverworldLoopLessDelay::
 	and a
 	jp nz, .moveAhead ; if the player sprite has not yet completed the walking animation
 	call JoypadOverworld ; get joypad state (which is possibly simulated)
+	ldh a, [hJoyPressed]
+	and a
+	jr z, .eggSequenceNotInterrupted
+	xor a
+	ld [wManBehindTreeEggUseCount], a
+.eggSequenceNotInterrupted
 	farcall SafariZoneCheck
 	ld a, [wSafariZoneGameOver]
 	and a
