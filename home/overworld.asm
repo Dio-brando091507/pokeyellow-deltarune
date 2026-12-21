@@ -488,20 +488,7 @@ WarpFound2::
 ; for maps that can have the 0xFF destination map, which means to return to the outside map
 ; not all these maps are necessarily indoors, though
 .indoorMaps
-	ldh a, [hWarpDestinationMap]
-	cp LAST_MAP
-	jr nz, .notOaksLabExit
-	ld a, [wCurMap]
-	cp OAKS_LAB
-	jr nz, .notOaksLabExit
-	call Random
-	and $7f ; 1/128 chance
-	jr nz, .notOaksLabExit
-	ld a, 1 ; destination warp in the secret map
-	ld [wDestinationWarpID], a
-	ld a, MAN_BEHIND_TREE
-	ldh [hWarpDestinationMap], a
-.notOaksLabExit
+	farcall ManBehindTreeCheckWarp
 	ldh a, [hWarpDestinationMap]
 	cp LAST_MAP
 	jr z, .goBackOutside
