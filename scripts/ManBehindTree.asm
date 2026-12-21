@@ -1,4 +1,5 @@
 ManBehindTree_Script:
+	call DisablePikachuOverworldSpriteDrawing
 	call EnableAutoTextBoxDrawing
 	ret
 
