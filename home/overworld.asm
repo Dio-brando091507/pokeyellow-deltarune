@@ -459,8 +459,6 @@ WarpFound1::
 	ldh [hWarpDestinationMap], a
 
 WarpFound2::
-	xor a
-	ld [wManBehindTreeEggUseCount], a
 	ld a, [wNumberOfWarps]
 	sub c
 	ld [wWarpedFromWhichWarp], a ; save ID of used warp
