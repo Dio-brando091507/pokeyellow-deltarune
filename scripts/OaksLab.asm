@@ -1153,6 +1153,8 @@ OaksLabScientistText:
 	text_end
 
 
+GLOBAL ManBehindTreeCheckWarp, ManBehindTreeCheckIfOutsideMap
+
 ; Rarely redirect the exit from Oak's Lab to the secret tree map.
 ManBehindTreeCheckWarp:
 	xor a
