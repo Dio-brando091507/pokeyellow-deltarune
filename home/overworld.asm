@@ -489,6 +489,8 @@ WarpFound2::
 	call Random
 	and $7f ; 1/128 chance
 	jr nz, .notOaksLabExit
+	ld a, 1 ; destination warp in the secret map
+	ld [wDestinationWarpID], a
 	ld a, MAN_BEHIND_TREE
 	ldh [hWarpDestinationMap], a
 .notOaksLabExit
@@ -696,11 +698,19 @@ PlayMapChangeSound::
 	jp GBFadeOutToBlack
 
 CheckIfInOutsideMap::
-; If the player is in an outside map (a town or route), set the z flag
+; If the player is in an outside map (a town or route), set the z flag.
+; The secret tree map uses the overworld tileset but behaves as an indoor map.
+	ld a, [wCurMap]
+	cp MAN_BEHIND_TREE
+	jr z, .notOutside
 	ld a, [wCurMapTileset]
 	and a ; most towns/routes have tileset 0 (OVERWORLD)
 	ret z
 	cp PLATEAU ; Route 23 / Indigo Plateau
+	ret
+.notOutside
+	ld a, 1
+	and a
 	ret
 
 ; this function is an extra check that sometimes has to pass in order to warp, beyond just standing on a warp
