@@ -2452,8 +2452,9 @@ wOpponentAfterWrongAnswer:: db
 ; index of current map script, mostly used as index for function pointer array
 ; mostly copied from map-specific map script pointer and written back later
 wCurMapScript:: db
+wManBehindTreeEggUseCount:: db
 
-	ds 7
+	ds 6
 
 wPlayTimeHours:: db
 wPlayTimeMaxed:: db

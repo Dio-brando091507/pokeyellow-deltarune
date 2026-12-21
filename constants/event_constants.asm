@@ -790,6 +790,10 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 	const_skip 8
 	const EVENT_BEAT_ARTICUNO
 
+; Man Behind the Tree
+	const_next $9FF
+	const EVENT_FOUND_TREE_MAN
+
 ; End of events
 	const_next $A00
 DEF NUM_EVENTS EQU const_value

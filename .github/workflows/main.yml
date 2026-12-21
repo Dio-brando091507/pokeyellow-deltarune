@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, feature/man-behind-tree ]
   pull_request:
 
 env:
@@ -44,6 +44,13 @@ jobs:
         run: |
           make -j$(nproc)
           .github/checkdiff.sh
+
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokeyellow-gbc
+          path: pokeyellow.gbc
+          if-no-files-found: error
 
       - name: Checkout symbols
         if: ${{ github.repository_owner == 'pret' && github.event_name == 'push' }}

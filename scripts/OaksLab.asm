@@ -1151,3 +1151,22 @@ OaksLabScientistText:
 .Text:
 	text_far _OaksLabScientistText
 	text_end
+
+
+; Rarely redirect the exit from Oak's Lab to the secret tree map.
+ManBehindTreeCheckWarp:
+	ldh a, [hWarpDestinationMap]
+	cp LAST_MAP
+	ret nz
+	ld a, [wCurMap]
+	cp OAKS_LAB
+	ret nz
+	call Random
+	and $7f ; 1/128 chance
+	ret nz
+	ld a, 1 ; destination warp in the secret map
+	ld [wDestinationWarpID], a
+	ld a, MAN_BEHIND_TREE
+	ldh [hWarpDestinationMap], a
+	ret
+

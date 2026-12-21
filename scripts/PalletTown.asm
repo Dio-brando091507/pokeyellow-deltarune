@@ -1,4 +1,5 @@
 PalletTown_Script:
+	call EnablePikachuOverworldSpriteDrawing
 	CheckEvent EVENT_GOT_POKEBALLS_FROM_OAK
 	jr z, .next
 	SetEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS

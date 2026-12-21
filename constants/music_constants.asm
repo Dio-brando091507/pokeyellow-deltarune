@@ -41,6 +41,7 @@ ENDM
 	music_const MUSIC_CREDITS,             Music_Credits
 	music_const MUSIC_HALL_OF_FAME,        Music_HallOfFame
 	music_const MUSIC_OAKS_LAB,            Music_OaksLab
+	music_const MUSIC_MAN_BEHIND_TREE,    Music_ManBehindTree
 	music_const MUSIC_JIGGLYPUFF_SONG,     Music_JigglypuffSong
 	music_const MUSIC_BIKE_RIDING,         Music_BikeRiding
 	music_const MUSIC_SURFING,             Music_Surfing

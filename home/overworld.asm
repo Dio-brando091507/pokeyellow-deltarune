@@ -51,6 +51,12 @@ OverworldLoopLessDelay::
 	and a
 	jp nz, .moveAhead ; if the player sprite has not yet completed the walking animation
 	call JoypadOverworld ; get joypad state (which is possibly simulated)
+	ldh a, [hJoyPressed]
+	and a
+	jr z, .eggSequenceNotInterrupted
+	xor a
+	ld [wManBehindTreeEggUseCount], a
+.eggSequenceNotInterrupted
 	farcall SafariZoneCheck
 	ld a, [wSafariZoneGameOver]
 	and a
@@ -453,6 +459,8 @@ WarpFound1::
 	ldh [hWarpDestinationMap], a
 
 WarpFound2::
+	xor a
+	ld [wManBehindTreeEggUseCount], a
 	ld a, [wNumberOfWarps]
 	sub c
 	ld [wWarpedFromWhichWarp], a ; save ID of used warp
@@ -480,6 +488,7 @@ WarpFound2::
 ; for maps that can have the 0xFF destination map, which means to return to the outside map
 ; not all these maps are necessarily indoors, though
 .indoorMaps
+	farcall ManBehindTreeCheckWarp
 	ldh a, [hWarpDestinationMap]
 	cp LAST_MAP
 	jr z, .goBackOutside
@@ -684,11 +693,19 @@ PlayMapChangeSound::
 	jp GBFadeOutToBlack
 
 CheckIfInOutsideMap::
-; If the player is in an outside map (a town or route), set the z flag
+; If the player is in an outside map (a town or route), set the z flag.
+; The secret tree map uses the overworld tileset but behaves as an indoor map.
+	ld a, [wCurMap]
+	cp MAN_BEHIND_TREE
+	jr z, .notOutside
 	ld a, [wCurMapTileset]
 	and a ; most towns/routes have tileset 0 (OVERWORLD)
 	ret z
 	cp PLATEAU ; Route 23 / Indigo Plateau
+	ret
+.notOutside
+	ld a, 1
+	and a
 	ret
 
 ; this function is an extra check that sometimes has to pass in order to warp, beyond just standing on a warp
