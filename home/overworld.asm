@@ -691,19 +691,7 @@ PlayMapChangeSound::
 	jp GBFadeOutToBlack
 
 CheckIfInOutsideMap::
-; If the player is in an outside map (a town or route), set the z flag.
-; The secret tree map uses the overworld tileset but behaves as an indoor map.
-	ld a, [wCurMap]
-	cp MAN_BEHIND_TREE
-	jr z, .notOutside
-	ld a, [wCurMapTileset]
-	and a ; most towns/routes have tileset 0 (OVERWORLD)
-	ret z
-	cp PLATEAU ; Route 23 / Indigo Plateau
-	ret
-.notOutside
-	ld a, 1
-	and a
+	farcall ManBehindTreeCheckIfOutsideMap
 	ret
 
 ; this function is an extra check that sometimes has to pass in order to warp, beyond just standing on a warp
