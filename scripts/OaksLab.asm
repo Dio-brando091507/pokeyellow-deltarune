@@ -1164,7 +1164,7 @@ ManBehindTreeCheckWarp::
 	cp OAKS_LAB
 	ret nz
 	call Random
-	and $7f ; 1/128 chance
+	and $0f ; 1/16 chance
 	ret nz
 	ld a, 1 ; destination warp in the secret map
 	ld [wDestinationWarpID], a
