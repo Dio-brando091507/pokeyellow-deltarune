@@ -19,6 +19,8 @@ OaksAideScript:
 	ld hl, OaksAideHereYouGoText
 	call PrintText
 	ldh a, [hOaksAideRewardItem]
+	cp EXP_ALL
+	jr z, .choseNo ; EXP.ALL is disabled in this emulator-only build
 	ld b, a
 	ld c, 1
 	call GiveItem
