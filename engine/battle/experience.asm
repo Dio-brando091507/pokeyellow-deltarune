@@ -352,21 +352,10 @@ CallBattleCore:
 GainedText:
 	text_far _GainedText
 	text_asm
-	ld a, [wBoostExpByExpAll]
-	ld hl, WithExpAllText
-	and a
-	ret nz
-	ld hl, ExpPointsText
 	ld a, [wGainBoostedExp]
 	and a
 	ret z
 	ld hl, BoostedText
-	ret
-
-WithExpAllText:
-	text_far _WithExpAllText
-	text_asm
-	ld hl, ExpPointsText
 	ret
 
 BoostedText:
