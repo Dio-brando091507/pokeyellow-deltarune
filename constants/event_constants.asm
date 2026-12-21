@@ -792,8 +792,8 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 
 ; Man Behind the Tree
 	const_next $9FE
-	const EVENT_TREE_MAN_NOT_HERE
-	const EVENT_FOUND_TREE_MAN
+	const EVENT_FOUND_TREE_MAN      ; the player already made the YES/NO choice
+	const EVENT_TREE_MAN_NOT_HERE   ; "there isn't a man here" was already shown
 
 ; End of events
 	const_next $A00
