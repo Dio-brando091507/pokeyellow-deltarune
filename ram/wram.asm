@@ -2453,8 +2453,9 @@ wOpponentAfterWrongAnswer:: db
 ; mostly copied from map-specific map script pointer and written back later
 wCurMapScript:: db
 wManBehindTreeEggUseCount:: db
+wManBehindTreeEjectFlag:: db
 
-	ds 6
+	ds 5
 
 wPlayTimeHours:: db
 wPlayTimeMaxed:: db
