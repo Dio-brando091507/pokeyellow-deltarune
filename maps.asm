@@ -815,6 +815,11 @@ INCLUDE "scripts/SilphCo10F.asm"
 INCLUDE "data/maps/objects/SilphCo10F.asm"
 SilphCo10F_Blocks: INCBIN "maps/SilphCo10F.blk"
 
+INCLUDE "data/maps/headers/ManBehindTree.asm"
+INCLUDE "scripts/ManBehindTree.asm"
+INCLUDE "data/maps/objects/ManBehindTree.asm"
+ManBehindTree_Blocks: INCBIN "maps/ManBehindTree.blk"
+
 INCLUDE "data/maps/headers/LancesRoom.asm"
 INCLUDE "scripts/LancesRoom.asm"
 INCLUDE "data/maps/objects/LancesRoom.asm"
