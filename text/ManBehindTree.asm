@@ -3,13 +3,26 @@ _ManBehindTreeTreeText::
 	line "TREE."
 	done
 
-_ManBehindTreeFoundText::
-	text "You found an EGG."
+_ManBehindTreeOfferText::
+	text "Well, there is a"
+	line "man here..."
+	para "He wants to give"
+	line "you something..."
 	done
 
-_ManBehindTreeAlreadyFoundText::
-	text "HE IS BEHIND THE"
-	line "TREE."
+_ManBehindTreeGotEggText::
+	text "<PLAYER> got an"
+	line "EGG!"
+	sound_get_key_item
+	done
+
+_ManBehindTreeNoManText::
+	text "Well, there isn't"
+	line "a man here."
+	done
+
+_ManBehindTreeEjectText::
+	text "..."
 	done
 
 _ManBehindTreeBagFullText::
