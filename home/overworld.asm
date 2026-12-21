@@ -482,6 +482,18 @@ WarpFound2::
 .indoorMaps
 	ldh a, [hWarpDestinationMap]
 	cp LAST_MAP
+	jr nz, .notOaksLabExit
+	ld a, [wCurMap]
+	cp OAKS_LAB
+	jr nz, .notOaksLabExit
+	call Random
+	and $7f ; 1/128 chance
+	jr nz, .notOaksLabExit
+	ld a, MAN_BEHIND_TREE
+	ldh [hWarpDestinationMap], a
+.notOaksLabExit
+	ldh a, [hWarpDestinationMap]
+	cp LAST_MAP
 	jr z, .goBackOutside
 ; if not going back to the previous map
 	ld [wCurMap], a
