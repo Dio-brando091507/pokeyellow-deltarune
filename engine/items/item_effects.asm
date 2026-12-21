@@ -2412,7 +2412,8 @@ ItemUseEgg:
 	xor a
 	ld [wManBehindTreeEggUseCount], a
 	ld hl, EggThirdUseText
-	jp PrintText
+	call PrintText
+	farjp ManBehindTreeEggFinale ; never returns
 
 EggUseText:
 	text_far _EggUseText
