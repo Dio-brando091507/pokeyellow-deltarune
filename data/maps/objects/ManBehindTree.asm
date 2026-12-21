@@ -1,5 +1,5 @@
 ManBehindTree_Object:
-	db $0b ; border block
+	db $03 ; border block
 
 	def_warp_events
 	warp_event 10, 16, LAST_MAP, 3
