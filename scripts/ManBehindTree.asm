@@ -5,7 +5,10 @@ ManBehindTree_Script:
 
 ManBehindTree_TextPointers:
 	def_text_pointers
-	dw_const ManBehindTreeTreeText, TEXT_MANBEHINDTREE_TREE
+	dw_const ManBehindTreeTreeText, TEXT_MANBEHINDTREE_TREE_NORTH
+	dw_const ManBehindTreeTreeText, TEXT_MANBEHINDTREE_TREE_EAST
+	dw_const ManBehindTreeTreeText, TEXT_MANBEHINDTREE_TREE_SOUTH
+	dw_const ManBehindTreeTreeText, TEXT_MANBEHINDTREE_TREE_WEST
 
 ManBehindTreeTreeText:
 	text_asm
