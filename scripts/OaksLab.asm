@@ -1153,10 +1153,8 @@ OaksLabScientistText:
 	text_end
 
 
-EXPORT ManBehindTreeCheckWarp, ManBehindTreeCheckIfOutsideMap
-
 ; Rarely redirect the exit from Oak's Lab to the secret tree map.
-ManBehindTreeCheckWarp:
+ManBehindTreeCheckWarp::
 	xor a
 	ld [wManBehindTreeEggUseCount], a
 	ldh a, [hWarpDestinationMap]
@@ -1177,7 +1175,7 @@ ManBehindTreeCheckWarp:
 
 ; Check whether the current map is an outdoor map.
 ; The secret tree map uses the overworld tileset but behaves as an indoor map.
-ManBehindTreeCheckIfOutsideMap:
+ManBehindTreeCheckIfOutsideMap::
 	ld a, [wCurMap]
 	cp MAN_BEHIND_TREE
 	jr z, .notOutside
