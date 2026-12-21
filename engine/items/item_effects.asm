@@ -1,4 +1,10 @@
 UseItem_::
+	ld a, [wCurItem]
+	cp EGG
+	jr z, .keepEggUseCount
+	xor a
+	ld [wManBehindTreeEggUseCount], a
+.keepEggUseCount
 	ld a, 1
 	ld [wActionResultOrTookBattleTurn], a ; initialise to success value
 	ld a, [wCurItem]
@@ -60,7 +66,7 @@ ItemUsePtrTable:
 	dw UnusableItem      ; DOME_FOSSIL
 	dw UnusableItem      ; HELIX_FOSSIL
 	dw UnusableItem      ; SECRET_KEY
-	dw UnusableItem      ; EGG
+	dw ItemUseEgg        ; EGG
 	dw UnusableItem      ; BIKE_VOUCHER
 	dw ItemUseXAccuracy  ; X_ACCURACY
 	dw ItemUseEvoStone   ; LEAF_STONE
@@ -2390,6 +2396,30 @@ PPIncreasedText:
 
 PPRestoredText:
 	text_far _PPRestoredText
+	text_end
+
+; The EGG's first two uses are deliberately uneventful.
+; The third use will be replaced by the final sequence.
+ItemUseEgg:
+	ld hl, wManBehindTreeEggUseCount
+	inc [hl]
+	ld a, [hl]
+	cp 3
+	jr nc, .thirdUse
+	ld hl, EggUseText
+	jp PrintText
+.thirdUse
+	xor a
+	ld [wManBehindTreeEggUseCount], a
+	ld hl, EggThirdUseText
+	jp PrintText
+
+EggUseText:
+	text_far _EggUseText
+	text_end
+
+EggThirdUseText:
+	text_far _EggThirdUseText
 	text_end
 
 ; for items that can't be used from the Item menu
