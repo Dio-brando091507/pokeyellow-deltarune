@@ -2,7 +2,7 @@ ManBehindTree_Object:
 	db $0b ; border block
 
 	def_warp_events
-	warp_event 10, 18, LAST_MAP, 3
+	warp_event 10, 16, LAST_MAP, 3
 
 	def_bg_events
 	bg_event 8, 6, TEXT_MANBEHINDTREE_TREE
