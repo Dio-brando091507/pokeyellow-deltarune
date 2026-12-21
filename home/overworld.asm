@@ -751,6 +751,39 @@ HandleBlackOut::
 	call PlayDefaultMusicFadeOutCurrent
 	jp SpecialEnterMap
 
+ManBehindTreeEjectToPallet::
+; Like HandleBlackOut, but no healing and no money loss:
+; fade out and put the player in front of their house in Pallet Town.
+	call GBFadeOutToBlack
+	ld a, $08
+	call StopMusic
+	ld hl, wStatusFlags4
+	res BIT_BATTLE_OVER_OR_BLACKOUT, [hl]
+	ld a, BANK(PrepareForSpecialWarp) ; also BANK(SpecialEnterMap)
+	call BankswitchCommon
+	xor a
+	ld [wPikachuCollisionCounter], a
+	ld [wBattleResult], a
+	ld [wWalkBikeSurfState], a
+	ld [wIsInBattle], a
+	ld [wMapPalOffset], a
+	ld [wNPCMovementScriptFunctionNum], a
+	ldh [hJoyHeld], a
+	ld [wNPCMovementScriptPointerTableNum], a
+	ld [wMiscFlags], a
+	ld a, PALLET_TOWN
+	ld [wDestinationMap], a
+	ld hl, wStatusFlags6
+	set BIT_FLY_OR_DUNGEON_WARP, [hl]
+	res BIT_FLY_WARP, [hl]
+	res BIT_ESCAPE_WARP, [hl] ; use wDestinationMap, not wLastBlackoutMap
+	res BIT_DUNGEON_WARP, [hl]
+	ld a, PAD_BUTTONS | PAD_CTRL_PAD
+	ld [wJoyIgnore], a
+	call PrepareForSpecialWarp
+	call PlayDefaultMusicFadeOutCurrent
+	jp SpecialEnterMap
+
 StopMusic::
 	ld [wAudioFadeOutControl], a
 	call StopAllMusic
