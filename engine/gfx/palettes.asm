@@ -166,6 +166,9 @@ SetPal_Overworld:
 	cp COLOSSEUM
 	jr z, .trade_center_colosseum
 .normalDungeonOrBuilding
+	ld a, [wCurMap]
+	cp MAN_BEHIND_TREE
+	jr z, .manBehindTree
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
 .townOrRoute
 	cp NUM_CITY_MAPS
@@ -181,6 +184,9 @@ SetPal_Overworld:
 	ret
 .PokemonTowerOrAgatha
 	ld a, PAL_GRAYMON - 1
+	jr .town
+.manBehindTree
+	ld a, PAL_MAN_BEHIND_TREE - 1
 	jr .town
 .caveOrBruno
 	ld a, PAL_CAVE - 1
@@ -413,6 +419,12 @@ GetPal_Pikachu::
 	cp COLOSSEUM
 	jr z, .battleOrTradeCenter
 .normalDungeonOrBuilding
+	ld a, [wCurMap]
+	cp MAN_BEHIND_TREE
+	jr nz, .notManBehindTree
+	ld a, PAL_MAN_BEHIND_TREE - 1
+	jr .town
+.notManBehindTree
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
 .townOrRoute
 	cp SAFFRON_CITY + 1
